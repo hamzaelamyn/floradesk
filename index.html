@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>FloraDesk - Gestion de Pépinière & Météo Agricole</title>
+
+</head>
+<body class="bg-[#F7F7F4]">
+
+    <header class="bg-[#0F2A24]">
+
+        <div class="flex gap-2 justify-center items-center px-8 py-5">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#FFFFFF"><path d="M7,22V18H0l3.85-6H2L9,2l3,4.3L15,2l7,10H20.15L24,18H17v4H13V18H11v4H7Zm9.73-6h3.63l-3.88-6h1.68L15,5.5L13.23,8.02L16,12H14.15l2.58,4ZM3.65,16h10.7l-3.88-6h1.67L9,5.5L5.85,10H7.53L3.65,16Zm0,0H7.53H5.85H9h3.15H10.48h3.88H3.65Zm13.08,0H14.15H16H13.23H15h3.15H16.48h3.88H16.73ZM13,18h4H13Zm5.03,0Z"/></svg>
+            <p class="font-semibold text-white text-xl">FloraDesk - Gestion de Pépinière & Météo Agricole</p>
+        </div>
+
+    </header>
+
+    <main>
+
+        <section class="grid gap-6 py-12 w-full max-w-7xl mx-auto px-6">
+
+            <div class="flex justify-between gap-6">
+
+                <div class="bg-white border border-gray-300 p-6 w-full rounded-xl">
+                    <h3 class="text-[#5B6760]">Références</h3>
+                    <p class="font-semibold text-3xl">24</p>
+                </div>
+
+                <div class="bg-white border border-gray-300 p-6 w-full rounded-xl">
+                    <h3 class="text-[#5B6760]">Quantité totale</h3>
+                    <p class="font-semibold text-3xl">312</p>
+                </div>
+
+                <div class="bg-white border border-gray-300 p-6 w-full rounded-xl">
+                    <h3 class="text-[#5B6760]">Valeur du stock</h3>
+                    <p class="font-semibold text-3xl">18 450 DH</p>
+                </div>
+
+            </div>
+
+            <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-gray-300 w-full">
+
+                <div class="flex justify-center gap-4">
+
+                    <div class="flex flex-col gap-1">
+                        <label for="select-city" class="text-[#5B6760] font-semibold text-md">Ville</label>
+                        <select id="select-city" class="font-medium bg-white rounded-lg p-2.5 border border-gray-300 focus:outline-none" required>
+                            <option value="casablanca" selected>Casablanca</option>
+                            <option value="safi">Safi</option>
+                            <option value="agadir">Agadir</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col gap-1">
+                        <label for="input-city" class="text-[#5B6760] font-semibold text-md">Autre ville</label>
+                        <input id="input-city" type="text" class="bg-white font-semibold p-2.5 border border-gray-300 rounded-lg" placeholder="Rechercher une ville">
+                    </div>
+
+                    <div class="flex items-end">
+                        <button class="px-4 py-2.5 bg-[#174F3C] hover:bg-[#174F3C]/90 text-white rounded-lg cursor-pointer">Voir la météo</button>
+                    </div>
+
+                </div>
+
+                <div class="flex items-center gap-6">
+
+                    <div>
+                        <p class="text-[#2F5D8A] font-bold text-3xl">31 °C</p>
+                        <p class="text-[#5B6760]">Vent 12 km/h · Précipitations 0 mm</p>
+                    </div>
+
+                    <div class="border p-2 border-amber-600 bg-amber-600/10 rounded-lg">
+                        <p>Forte chaleur : surveiller l’hydratation</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="flex justify-around gap-2">
+                        
+                <input id="input-search" type="text" class="bg-white font-semibold p-2.5 w-full border border-gray-300 rounded-lg" placeholder="Rechercher une nom commun ou scientifique ...">
+
+                <select id="select-city" class="font-medium bg-white rounded-lg p-2.5 border border-gray-300 focus:outline-none" required>
+                    <option value="" selected disabled>Toutes les catégories</option>
+                    <option value="safi">Safi</option>
+                    <option value="agadir">Agadir</option>
+                </select>
+
+                <select id="select-city" class="font-medium bg-white rounded-lg p-2.5 border border-gray-300 focus:outline-none" required>
+                    <option value="" selected disabled>Nom (A-Z)</option>
+                    <option value="safi">Safi</option>
+                    <option value="agadir">Agadir</option>
+                </select>
+
+                <button class="bg-[#174F3C] hover:bg-[#174F3C]/90 text-white px-2 w-70 rounded-lg cursor-pointer">Ajouter une plante</button>
+
+            </div>
+
+        </section>
+
+    </main>
+    
+</body>
+</html>
