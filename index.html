@@ -25,7 +25,7 @@
 
         <section class="grid gap-6 py-12 w-full max-w-7xl mx-auto px-6">
 
-            <div class="flex justify-between gap-6">
+            <div class="flex flex-col gap-4 xl:flex-row xl:justify-between xl:gap-6">
 
                 <div class="bg-white border border-gray-300 p-6 w-full rounded-xl">
                     <h3 class="text-[#5B6760]">Références</h3>
@@ -44,9 +44,9 @@
 
             </div>
 
-            <div class="flex justify-between items-center bg-white p-4 rounded-xl border border-gray-300 w-full">
+            <div class="flex flex-col gap-4 xl:flex-row justify-center xl:justify-between xl:items-center bg-white p-4 rounded-xl border border-gray-300 w-full">
 
-                <div class="flex justify-center gap-4">
+                <div class="flex gap-4">
 
                     <div class="flex flex-col gap-1">
                         <label for="select-city" class="text-[#5B6760] font-semibold text-md">Ville</label>
@@ -68,7 +68,7 @@
 
                 </div>
 
-                <div class="flex items-center gap-6">
+                <div class="flex flex-col xl:flex-row xl:items-center gap-4 xl:gap-6">
 
                     <div>
                         <p class="text-[#2F5D8A] font-bold text-3xl">31 °C</p>
@@ -83,7 +83,7 @@
 
             </div>
 
-            <div class="flex justify-around gap-2">
+            <div class="flex flex-col xl:flex-row gap-2">
                         
                 <input id="input-search" type="text" class="bg-white font-semibold p-2.5 w-full border border-gray-300 rounded-lg" placeholder="Rechercher une nom commun ou scientifique ...">
 
@@ -93,13 +93,49 @@
                     <option value="agadir">Agadir</option>
                 </select>
 
-                <select id="select-city" class="font-medium bg-white rounded-lg p-2.5 border border-gray-300 focus:outline-none" required>
+                <select id="select-city" class="font-medium bg-white rounded-lg p-2.5 w-full xl:w-50 border border-gray-300 focus:outline-none" required>
                     <option value="" selected disabled>Nom (A-Z)</option>
                     <option value="safi">Safi</option>
                     <option value="agadir">Agadir</option>
                 </select>
 
-                <button class="bg-[#174F3C] hover:bg-[#174F3C]/90 text-white px-2 w-70 rounded-lg cursor-pointer">Ajouter une plante</button>
+                <button class="bg-[#174F3C] hover:bg-[#174F3C]/90 w-full xl:w-70 text-white p-2 rounded-lg cursor-pointer">Ajouter une plante</button>
+
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-4 grid-rows-2 gap-5">
+
+                <div class="grid gap-3 bg-white rounded-lg p-4 w-full">
+
+                    <div>
+                        <img class="w-full rounded-md" src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80" alt="">
+                    </div>
+
+                    <div class="flex flex-col xl:flex-row gap-2">
+
+                        <span class="bg-[#E6F0EB] text-[#0F2A24] px-4 py-1.5 rounded-full">Aromatique</span>
+                        <span class="bg-[#B42318] text-white px-4 py-1.5 rounded-full">Stock critique</span>
+
+                    </div>
+
+                    <div>
+
+                        <h3 class="font-bold text-xl">Aloe vera</h3>
+                        <p class="text-gray-400">Aloe barbadensis</p>
+
+                    </div>
+
+                    <div class="flex justify-between">
+                        <p class="text-[#B42318] font-bold">Stock : 3</p>
+                        <p class="font-bold">45 DH</p>
+                    </div>
+
+                    <div class="flex justify-between gap-2">
+                        <button class="bg-[#E6F0EB] hover:bg-[#E6F0EB]/70 px-5 py-1.5 w-full rounded-md cursor-pointer">Modifier</button>
+                        <button class="bg-[#B42318] hover:bg-[#B42318]/90 text-white px-5 py-1.5 w-full rounded-md cursor-pointer">Supprimer</button>
+                    </div>
+
+                </div>
 
             </div>
 
