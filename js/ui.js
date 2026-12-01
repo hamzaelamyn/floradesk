@@ -1,0 +1,51 @@
+function requestRenderHTMLProducts(product) {
+
+    return `
+
+        <div class="grid gap-3 bg-white rounded-lg p-4 w-full">
+
+            <div>
+                <img class="w-full h-60 rounded-md" src="${product.image}" alt="">
+            </div>
+
+            <div class="flex flex-col xl:flex-row gap-2">
+
+                <span class="bg-[#E6F0EB] text-[#0F2A24] px-4 py-1.5 rounded-full">Aromatique</span>
+                <span class="${product.quantity <= 5 ? "" : "hidden"} bg-[#B42318] text-white px-4 py-1.5 rounded-full">Stock critique</span>
+
+            </div>
+
+            <div>
+
+                <h3 class="font-bold text-xl">${product.name}</h3>
+                <p class="text-gray-400">${product.scientificName}</p>
+
+            </div>
+
+            <div class="flex justify-between">
+                <p class="${product.quantity <= 5 ? "text-[#B42318]" : ""} font-bold">Stock : ${product.quantity}</p>
+                <p class="font-bold">${product.price} DH</p>
+            </div>
+
+            <div class="flex justify-between gap-2">
+                <button class="bg-[#E6F0EB] hover:bg-[#E6F0EB]/70 px-5 py-1.5 w-full rounded-md cursor-pointer">Modifier</button>
+                <button class="bg-[#B42318] hover:bg-[#B42318]/90 text-white px-5 py-1.5 w-full rounded-md cursor-pointer">Supprimer</button>
+            </div>
+
+        </div>
+    
+    `
+}
+
+export function renderProducts(products) {
+
+    const container_products = document.getElementById("container_products");
+    if (!container_products) return false;
+
+    container_products.innerHTML = "";
+
+    products.forEach(value => { 
+        container_products.innerHTML += requestRenderHTMLProducts(value);
+    });
+
+}
