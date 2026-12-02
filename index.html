@@ -51,9 +51,13 @@
                     <div class="flex flex-col gap-1">
                         <label for="select-city" class="text-[#5B6760] font-semibold text-md">Ville</label>
                         <select id="select-city" class="font-medium bg-white rounded-lg p-2.5 border border-gray-300 focus:outline-none" required>
-                            <option value="casablanca" selected>Casablanca</option>
+                            <option value="Rabat" selected>Rabat</option>
+                            <option value="casablanca">Casablanca</option>
                             <option value="safi">Safi</option>
+                            <option value="nador">Nador</option>
                             <option value="agadir">Agadir</option>
+                            <option value="youssoufia">Youssoufia</option>
+                            <option value="marrakech">Marrakech</option>
                         </select>
                     </div>
 
@@ -63,7 +67,7 @@
                     </div>
 
                     <div class="flex items-end">
-                        <button class="px-4 py-2.5 bg-[#174F3C] hover:bg-[#174F3C]/90 text-white rounded-lg cursor-pointer">Voir la météo</button>
+                        <button id="btn-weather-search" class="px-4 py-2.5 bg-[#174F3C] hover:bg-[#174F3C]/90 text-white rounded-lg cursor-pointer">Voir la météo</button>
                     </div>
 
                 </div>
@@ -71,12 +75,12 @@
                 <div class="flex flex-col xl:flex-row xl:items-center gap-4 xl:gap-6">
 
                     <div>
-                        <p class="text-[#2F5D8A] font-bold text-3xl">31 °C</p>
-                        <p class="text-[#5B6760]">Vent 12 km/h · Précipitations 0 mm</p>
+                        <p id="text-weather-c" class="text-[#2F5D8A] font-bold text-3xl">31 °C</p>
+                        <p id="text-wind-speed" class="text-[#5B6760]">Vent 00 km/h | Précipitations 00 mm</p>
                     </div>
 
                     <div class="border p-2 border-amber-600 bg-amber-600/10 rounded-lg">
-                        <p>Forte chaleur : surveiller l’hydratation</p>
+                        <p id="text-weather-status">Forte chaleur : surveiller l’hydratation</p>
                     </div>
 
                 </div>
@@ -87,61 +91,36 @@
                         
                 <input id="input-search" type="text" class="bg-white font-semibold p-2.5 w-full border border-gray-300 rounded-lg" placeholder="Rechercher une nom commun ou scientifique ...">
 
-                <select id="select-city" class="font-medium bg-white rounded-lg p-2.5 border border-gray-300 focus:outline-none" required>
-                    <option value="" selected disabled>Toutes les catégories</option>
-                    <option value="safi">Safi</option>
-                    <option value="agadir">Agadir</option>
+                <select id="select-products-category" class="font-medium bg-white rounded-lg p-2.5 border border-gray-300 focus:outline-none" required>
+                    <option value="all" selected>Toutes les catégories</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                    <option value="Succulente">Succulente</option>
+                    <option value="Plante ornementale">Plante ornementale</option>
                 </select>
 
-                <select id="select-city" class="font-medium bg-white rounded-lg p-2.5 w-full xl:w-50 border border-gray-300 focus:outline-none" required>
-                    <option value="" selected disabled>Nom (A-Z)</option>
-                    <option value="safi">Safi</option>
-                    <option value="agadir">Agadir</option>
+                <select id="select-products-sort" class="font-medium bg-white rounded-lg p-2.5 w-full xl:w-50 border border-gray-300 focus:outline-none" required>
+                    <option value="" selected>Sort</option>
+                    <option value="a-z">(A-Z)</option>
+                    <option value="z-a">(Z-A)</option>
+                    <option value="croissant">Croissant</option>
+                    <option value="decroissant">Décroissant</option>
                 </select>
 
                 <button class="bg-[#174F3C] hover:bg-[#174F3C]/90 w-full xl:w-70 text-white p-2 rounded-lg cursor-pointer">Ajouter une plante</button>
 
             </div>
 
-            <div class="grid grid-cols-1 xl:grid-cols-4 grid-rows-2 gap-5">
-
-                <div class="grid gap-3 bg-white rounded-lg p-4 w-full">
-
-                    <div>
-                        <img class="w-full rounded-md" src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80" alt="">
-                    </div>
-
-                    <div class="flex flex-col xl:flex-row gap-2">
-
-                        <span class="bg-[#E6F0EB] text-[#0F2A24] px-4 py-1.5 rounded-full">Aromatique</span>
-                        <span class="bg-[#B42318] text-white px-4 py-1.5 rounded-full">Stock critique</span>
-
-                    </div>
-
-                    <div>
-
-                        <h3 class="font-bold text-xl">Aloe vera</h3>
-                        <p class="text-gray-400">Aloe barbadensis</p>
-
-                    </div>
-
-                    <div class="flex justify-between">
-                        <p class="text-[#B42318] font-bold">Stock : 3</p>
-                        <p class="font-bold">45 DH</p>
-                    </div>
-
-                    <div class="flex justify-between gap-2">
-                        <button class="bg-[#E6F0EB] hover:bg-[#E6F0EB]/70 px-5 py-1.5 w-full rounded-md cursor-pointer">Modifier</button>
-                        <button class="bg-[#B42318] hover:bg-[#B42318]/90 text-white px-5 py-1.5 w-full rounded-md cursor-pointer">Supprimer</button>
-                    </div>
-
-                </div>
+            <div id="container_products" class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 grid-rows-2 gap-5">
 
             </div>
 
         </section>
 
     </main>
-    
+
+    <script type="module" src="./js/main.js"></script>
+
 </body>
 </html>
