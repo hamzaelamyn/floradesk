@@ -1,4 +1,12 @@
 import { requestPlantsLocalAPI } from "./api.js";
-import { renderProducts } from "./ui.js";
+import { renderProducts, loadDashboardUI } from "./ui.js";
+import { loadFilterEvents } from "./filter.js";
+import { loadWeather, loadWeatherEvents } from "./weather.js";
 
 renderProducts(await requestPlantsLocalAPI());
+loadFilterEvents();
+
+loadWeather("rabat");
+loadWeatherEvents();
+
+loadDashboardUI();

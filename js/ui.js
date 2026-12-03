@@ -1,8 +1,10 @@
+import { requestPlantsLocalAPI } from "./api.js"
+
 function requestRenderHTMLProducts(product) {
 
     return `
 
-        <div class="grid gap-3 bg-white rounded-lg p-4 w-full">
+        <div id="${product.id}" date-products="true" class="grid gap-3 bg-white rounded-lg p-4 w-full">
 
             <div>
                 <img class="w-full h-60 rounded-md" src="${product.image}" alt="">
@@ -44,8 +46,32 @@ export function renderProducts(products) {
 
     container_products.innerHTML = "";
 
-    products.forEach(value => { 
+    products.forEach(value => {
         container_products.innerHTML += requestRenderHTMLProducts(value);
     });
+
+}
+
+export async function loadDashboardUI() {
+
+    const refTotal = await requestPlantsLocalAPI();
+    if (!refTotal) return false;
+
+    const text_ref_total = document.getElementById("text-ref-total");
+    if (text_ref_total) {
+        text_ref_total.textContent = refTotal.length;
+    }
+
+    const text_count_total = document.getElementById("text-count-total");
+    if (text_count_total) {
+        const countTotal = refTotal.reduce((total, product) => total + product.quantity, 0);
+        text_count_total.textContent = countTotal
+    }
+
+    const text_price_total = document.getElementById("text-price-total");
+    if (text_price_total) {
+        const priceTotal = refTotal.reduce((total, product) => total + (product.price * product.quantity), 0);
+        text_price_total.textContent = `${priceTotal.toFixed(2)} DH`
+    }
 
 }
