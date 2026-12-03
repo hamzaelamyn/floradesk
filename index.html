@@ -29,17 +29,17 @@
 
                 <div class="bg-white border border-gray-300 p-6 w-full rounded-xl">
                     <h3 class="text-[#5B6760]">Références</h3>
-                    <p class="font-semibold text-3xl">24</p>
+                    <p id="text-ref-total" class="font-semibold text-3xl">0</p>
                 </div>
 
                 <div class="bg-white border border-gray-300 p-6 w-full rounded-xl">
                     <h3 class="text-[#5B6760]">Quantité totale</h3>
-                    <p class="font-semibold text-3xl">312</p>
+                    <p id="text-count-total" class="font-semibold text-3xl">0</p>
                 </div>
 
                 <div class="bg-white border border-gray-300 p-6 w-full rounded-xl">
-                    <h3 class="text-[#5B6760]">Valeur du stock</h3>
-                    <p class="font-semibold text-3xl">18 450 DH</p>
+                    <h3 class="text-[#5B6760]">Totale Prix</h3>
+                    <p id="text-price-total" class="font-semibold text-3xl">0 DH</p>
                 </div>
 
             </div>
@@ -57,7 +57,7 @@
                             <option value="nador">Nador</option>
                             <option value="agadir">Agadir</option>
                             <option value="youssoufia">Youssoufia</option>
-                            <option value="marrakech">Marrakech</option>
+                            <option value="laayoune">Laayoune</option>
                         </select>
                     </div>
 
@@ -75,12 +75,13 @@
                 <div class="flex flex-col xl:flex-row xl:items-center gap-4 xl:gap-6">
 
                     <div>
-                        <p id="text-weather-c" class="text-[#2F5D8A] font-bold text-3xl">31 °C</p>
+                        <p id="text-weather-c" class="text-[#2F5D8A] font-bold text-3xl">0 °C</p>
                         <p id="text-wind-speed" class="text-[#5B6760]">Vent 00 km/h | Précipitations 00 mm</p>
+                        <p id="text-cloud-cover" class="text-[#5B6760]">Cloud cover: 0% | Humidity: 0%</p>
                     </div>
 
                     <div class="border p-2 border-amber-600 bg-amber-600/10 rounded-lg">
-                        <p id="text-weather-status">Forte chaleur : surveiller l’hydratation</p>
+                        <p id="text-weather-status">Loading weather status ...</p>
                     </div>
 
                 </div>
