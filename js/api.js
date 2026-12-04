@@ -1,29 +1,8 @@
-const API_URL = 'https://simplonline-v3-prod.s3.eu-west-3.amazonaws.com/media/file/json/plants-6b0d395414a78018518164.json';
-
-async function requestPlantsAPI() {
-
-    try {
-
-        const response = await fetch(API_URL);
-        if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
-        }
-
-        const data = await response.json();
-        return data.plants;
-
-    } catch (error) {
-        console.error('Fetch error:', error);
-    }
-
-}
-
-export let PRODUCTS_CACHE = [];
-
 export async function requestPlantsLocalAPI() {
 
-    if (PRODUCTS_CACHE.length > 0)
-        return PRODUCTS_CACHE;
+    const STORAGE_PRODUCTS = JSON.parse(localStorage.getItem("plants"));
+    if (STORAGE_PRODUCTS && STORAGE_PRODUCTS.length > 0)
+        return STORAGE_PRODUCTS;
 
     try {
 
@@ -32,7 +11,9 @@ export async function requestPlantsLocalAPI() {
             throw new Error(`HTTP error! Status: ${response.status}`);
 
         const data = await response.json();
-        PRODUCTS_CACHE = [...data.plants];
+
+        localStorage.setItem("plants", JSON.stringify(data.plants));
+
         return data.plants;
 
     } catch(error) {
@@ -45,7 +26,7 @@ async function requestCityPositionAPI(city) {
 
     try {
 
-        const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`);
+        const response = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr`);
 
         if (!response.ok)
             throw new Error(`HTTP error! Status: ${response.status}`);
