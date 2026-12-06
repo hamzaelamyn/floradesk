@@ -1,10 +1,10 @@
 import { requestPlantsLocalAPI } from "./api.js"
 
-function requestRenderHTMLProducts(product) {
+export function requestRenderHTMLProducts(product) {
 
     return `
 
-        <div id="${product.id}" date-products="true" class="grid gap-3 bg-white rounded-lg p-4 w-full">
+        <div id="${product.id}" data-products="true" class="grid gap-3 bg-white rounded-lg p-4 w-full">
 
             <div>
                 <img class="w-full h-60 rounded-md" src="${product.image}" alt="">
@@ -12,8 +12,8 @@ function requestRenderHTMLProducts(product) {
 
             <div class="flex flex-col xl:flex-row gap-2">
 
-                <span class="bg-[#E6F0EB] text-[#0F2A24] px-4 py-1.5 rounded-full">Aromatique</span>
-                <span class="${product.quantity <= 5 ? "" : "hidden"} bg-[#B42318] text-white px-4 py-1.5 rounded-full">Stock critique</span>
+                <p class="bg-[#E6F0EB] text-[#0F2A24] text-xs px-4 py-1.5 rounded-full">${product.category}</p>
+                <p class="${product.quantity <= 5 ? "" : "hidden"} bg-[#B42318] text-xs text-white px-4 py-1.5 rounded-full">Stock critique</p>
 
             </div>
 
@@ -30,8 +30,8 @@ function requestRenderHTMLProducts(product) {
             </div>
 
             <div class="flex justify-between gap-2">
-                <button class="bg-[#E6F0EB] hover:bg-[#E6F0EB]/70 px-5 py-1.5 w-full rounded-md cursor-pointer">Modifier</button>
-                <button class="bg-[#B42318] hover:bg-[#B42318]/90 text-white px-5 py-1.5 w-full rounded-md cursor-pointer">Supprimer</button>
+                <button data-action="update" data-id="${product.id}" class="bg-[#E6F0EB] hover:bg-[#E6F0EB]/70 px-5 py-1.5 w-full rounded-md cursor-pointer">Modifier</button>
+                <button data-action="delete" data-id="${product.id}" class="bg-[#B42318] hover:bg-[#B42318]/90 text-white px-5 py-1.5 w-full rounded-md cursor-pointer">Supprimer</button>
             </div>
 
         </div>
@@ -61,16 +61,16 @@ export async function loadDashboardUI() {
     if (text_ref_total) {
         text_ref_total.textContent = refTotal.length;
     }
-
+ 
     const text_count_total = document.getElementById("text-count-total");
     if (text_count_total) {
-        const countTotal = refTotal.reduce((total, product) => total + product.quantity, 0);
+        const countTotal = refTotal.reduce((total, product) => total + Number(product.quantity), 0);
         text_count_total.textContent = countTotal
     }
 
     const text_price_total = document.getElementById("text-price-total");
     if (text_price_total) {
-        const priceTotal = refTotal.reduce((total, product) => total + (product.price * product.quantity), 0);
+        const priceTotal = refTotal.reduce((total, product) => total + (Number(product.price) * Number(product.quantity)), 0);
         text_price_total.textContent = `${priceTotal.toFixed(2)} DH`
     }
 

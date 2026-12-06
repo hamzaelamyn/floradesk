@@ -1,39 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-    <title>FloraDesk - Gestion de Pépinière & Météo Agricole</title>
+    <title>FloraDesk - Gestion de Pepiniere & Meteo Agricole</title>
 
 </head>
 <body class="bg-[#F7F7F4]">
 
     <header class="bg-[#0F2A24]">
-
         <div class="flex gap-2 justify-center items-center px-8 py-5">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#FFFFFF"><path d="M7,22V18H0l3.85-6H2L9,2l3,4.3L15,2l7,10H20.15L24,18H17v4H13V18H11v4H7Zm9.73-6h3.63l-3.88-6h1.68L15,5.5L13.23,8.02L16,12H14.15l2.58,4ZM3.65,16h10.7l-3.88-6h1.67L9,5.5L5.85,10H7.53L3.65,16Zm0,0H7.53H5.85H9h3.15H10.48h3.88H3.65Zm13.08,0H14.15H16H13.23H15h3.15H16.48h3.88H16.73ZM13,18h4H13Zm5.03,0Z"/></svg>
-            <p class="font-semibold text-white text-xl">FloraDesk - Gestion de Pépinière & Météo Agricole</p>
+            <h1 class="font-semibold text-white text-xl">FloraDesk - Gestion de Pepiniere & Meteo Agricole</h1>
         </div>
-
     </header>
 
     <main>
 
-        <section class="grid gap-6 py-12 w-full max-w-7xl mx-auto px-6">
+        <section id="container-mng-menu" class="hidden fixed inset-0 flex flex-col gap-2 items-center justify-center h-dvh bg-black/50">
+
+            <div class="bg-white rounded-xl w-160">
+
+                <div class="flex justify-between items-center border-b border-b-black/10">
+
+                    <div class="px-6 py-4.5">
+                        <h2 class="font-semibold text-2xl">Management des products plants</h2>
+                        <p class="text-[#5B6760]">Les champs marques * sont obligatoires.</p>
+                    </div>
+
+                </div>
+
+                <div class="flex flex-col gap-4 p-6 border-b border-b-black/10">
+                    <div class="flex justify-between gap-4">
+
+                        <div class="flex flex-col gap-1 w-full">
+                            <label for="input-mng-name" class="font-semibold text-md">Nom *</label>
+                            <input id="input-mng-name" type="text" class="bg-white font-semibold p-2.5 border border-gray-300 outline-green-700 rounded-lg" placeholder="Ex: Menthe Poivree" required>
+                        </div>
+
+                        <div class="flex flex-col gap-1 w-full">
+                            <label for="input-mng-scientifique" class="font-semibold text-md">Nom scientifique *</label>
+                            <input id="input-mng-scientifique" type="text" class="bg-white font-semibold p-2.5 border border-gray-300 outline-green-700 rounded-lg" placeholder="Ex: Mentha Piperita" required>
+                        </div>
+
+                    </div>
+
+                    <div class="flex justify-between gap-4">
+                        <div class="flex flex-col gap-1 w-full">
+                            <label for="select-mng-category" class="font-semibold text-md">Categorie *</label>
+                            <select id="select-mng-category" class="bg-white rounded-lg p-2.5 border border-gray-300 focus:outline-none focus:border-green-700" required>
+                                <option value="" selected disabled>Choisir une Categorie</option>
+                                <option value="Aromatique">Aromatique</option>
+                                <option value="Plante d'interieur">Plante d'interieur</option>
+                                <option value="Arbre fruitier">Arbre fruitier</option>
+                                <option value="Succulente">Succulente</option>
+                                <option value="Plante ornementale">Plante ornementale</option>
+                            </select>
+                        </div>
+
+                        <div class="flex flex-col gap-1 w-full">
+                            <label for="select-mng-exposition" class="font-semibold text-md">Exposition *</label>
+                            <select id="select-mng-exposition" class="bg-white rounded-lg p-2.5 border border-gray-300 focus:outline-none focus:border-green-700" required>
+                                <option value="" selected disabled>Choisir une Exposition</option>
+                                <option value="Plein soleil">Plein soleil</option>
+                                <option value="Lumiere indirecte">Lumiere indirecte</option>
+                                <option value="Mi-ombre">Mi-ombre</option>
+                                <option value="Succulente">Succulente</option>
+                                <option value="Ombre">Ombre</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="flex justify-between gap-4">
+
+                        <div class="flex flex-col gap-1 w-full">
+                            <label for="select-mng-watering" class="font-semibold text-md">Watering *</label>
+                            <select id="select-mng-watering" class="bg-white rounded-lg p-2.5 border border-gray-300 focus:outline-none focus:border-green-700" required>
+                                <option value="" selected disabled>Choisir une Watering</option>
+                                <option value="Modere">Modere</option>
+                                <option value="Faible">Faible</option>
+                                <option value="Frequent">Frequent</option>
+                            </select>
+                        </div>
+
+                        <div class="flex flex-col gap-1 w-full">
+                            <div class="flex flex-col gap-1 w-full">
+                                <label for="input-mng-quantity" class="font-semibold text-md">Quantity *</label>
+                                <input id="input-mng-quantity" type="number" class="bg-white font-semibold p-2.5 border border-gray-300 focus:border-green-700 rounded-lg" placeholder="0" min="0" step="1">
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="flex justify-between gap-4">
+
+                        <div class="flex flex-col gap-1 w-full">
+                            <label for="input-mng-price" class="font-semibold text-md">Prix unitaire (DH) *</label>
+                            <input id="input-mng-price" type="number" class="bg-white font-semibold p-2.5 border border-gray-300 focus:border-green-700 rounded-lg" placeholder="0.00" min="0" step="0.01">
+                        </div>
+
+                        <div class="flex flex-col gap-1 w-full">
+                            <label for="input-mng-urlImage" class="font-semibold text-md">URL de l’image</label>
+                            <input id="input-mng-urlImage" type="text" class="bg-white font-semibold p-2.5 border border-gray-300 outline-green-700 rounded-lg" placeholder="https://">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="flex flex-row-reverse gap-3 p-6">
+
+                    <button id="btn-mng-action" class="bg-[#174F3C] hover:bg-[#174F3C]/90 text-white px-4 py-2 rounded-lg cursor-pointer">Ajouter la plante</button>
+                    <button id="btn-mng-exit" class="bg-white hover:bg-gray-100 border-2 border-gray-300 px-4 py-2 rounded-lg cursor-pointer">Annuler</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="grid gap-6 py-12 w-full max-w-7xl mx-auto">
 
             <div class="flex flex-col gap-4 xl:flex-row xl:justify-between xl:gap-6">
 
                 <div class="bg-white border border-gray-300 p-6 w-full rounded-xl">
-                    <h3 class="text-[#5B6760]">Références</h3>
+                    <h3 class="text-[#5B6760]">References</h3>
                     <p id="text-ref-total" class="font-semibold text-3xl">0</p>
                 </div>
 
                 <div class="bg-white border border-gray-300 p-6 w-full rounded-xl">
-                    <h3 class="text-[#5B6760]">Quantité totale</h3>
+                    <h3 class="text-[#5B6760]">Quantite totale</h3>
                     <p id="text-count-total" class="font-semibold text-3xl">0</p>
                 </div>
 
@@ -50,13 +151,14 @@
 
                     <div class="flex flex-col gap-1">
                         <label for="select-city" class="text-[#5B6760] font-semibold text-md">Ville</label>
-                        <select id="select-city" class="font-medium bg-white rounded-lg p-2.5 border border-gray-300 focus:outline-none" required>
+                        <select id="select-city" class="font-medium bg-white rounded-lg p-2.5 border border-gray-300 focus:outline-none">
                             <option value="Rabat" selected>Rabat</option>
                             <option value="casablanca">Casablanca</option>
                             <option value="safi">Safi</option>
                             <option value="nador">Nador</option>
                             <option value="agadir">Agadir</option>
                             <option value="youssoufia">Youssoufia</option>
+                            <option value="marrakech">Marrakech</option>
                             <option value="laayoune">Laayoune</option>
                         </select>
                     </div>
@@ -67,7 +169,7 @@
                     </div>
 
                     <div class="flex items-end">
-                        <button id="btn-weather-search" class="px-4 py-2.5 bg-[#174F3C] hover:bg-[#174F3C]/90 text-white rounded-lg cursor-pointer">Voir la météo</button>
+                        <button id="btn-weather-search" class="px-4 py-2.5 bg-[#174F3C] hover:bg-[#174F3C]/90 text-white rounded-lg cursor-pointer">Voir la meteo</button>
                     </div>
 
                 </div>
@@ -76,7 +178,7 @@
 
                     <div>
                         <p id="text-weather-c" class="text-[#2F5D8A] font-bold text-3xl">0 °C</p>
-                        <p id="text-wind-speed" class="text-[#5B6760]">Vent 00 km/h | Précipitations 00 mm</p>
+                        <p id="text-wind-speed" class="text-[#5B6760]">Vent 00 km/h | Precipitations 00 mm</p>
                         <p id="text-cloud-cover" class="text-[#5B6760]">Cloud cover: 0% | Humidity: 0%</p>
                     </div>
 
@@ -89,27 +191,27 @@
             </div>
 
             <div class="flex flex-col xl:flex-row gap-2">
-                        
+
                 <input id="input-search" type="text" class="bg-white font-semibold p-2.5 w-full border border-gray-300 rounded-lg" placeholder="Rechercher une nom commun ou scientifique ...">
 
-                <select id="select-products-category" class="font-medium bg-white rounded-lg p-2.5 border border-gray-300 focus:outline-none" required>
-                    <option value="all" selected>Toutes les catégories</option>
+                <select id="select-products-category" class="font-medium bg-white rounded-lg p-2.5 border border-gray-300 focus:outline-none">
+                    <option value="all" selected>Toutes les categories</option>
                     <option value="Aromatique">Aromatique</option>
-                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Plante d'interieur">Plante d'interieur</option>
                     <option value="Arbre fruitier">Arbre fruitier</option>
                     <option value="Succulente">Succulente</option>
                     <option value="Plante ornementale">Plante ornementale</option>
                 </select>
 
-                <select id="select-products-sort" class="font-medium bg-white rounded-lg p-2.5 w-full xl:w-50 border border-gray-300 focus:outline-none" required>
+                <select id="select-products-sort" class="font-medium bg-white rounded-lg p-2.5 w-full xl:w-50 border border-gray-300 focus:outline-none">
                     <option value="" selected>Sort</option>
                     <option value="a-z">(A-Z)</option>
                     <option value="z-a">(Z-A)</option>
                     <option value="croissant">Croissant</option>
-                    <option value="decroissant">Décroissant</option>
+                    <option value="decroissant">Decroissant</option>
                 </select>
 
-                <button class="bg-[#174F3C] hover:bg-[#174F3C]/90 w-full xl:w-70 text-white p-2 rounded-lg cursor-pointer">Ajouter une plante</button>
+                <button id="btn-add-plante" class="bg-[#174F3C] hover:bg-[#174F3C]/90 w-full xl:w-70 text-white p-2 rounded-lg cursor-pointer">Ajouter une plante</button>
 
             </div>
 

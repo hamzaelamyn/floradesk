@@ -58,7 +58,7 @@ export async function loadWeather(city) {
 
     const text_wind_speed = document.getElementById("text-wind-speed");
     if (text_wind_speed)
-        text_wind_speed.textContent = `Vent ${weatherData.current.wind_speed_10m} ${weatherData.current_units.wind_speed_10m} | Précipitations ${weatherData.current.precipitation} ${weatherData.current_units.precipitation}`
+        text_wind_speed.textContent = `Vent ${weatherData.current.wind_speed_10m} ${weatherData.current_units.wind_speed_10m} | Precipitations ${weatherData.current.precipitation} ${weatherData.current_units.precipitation}`
 
     const text_cloud_cover = document.getElementById("text-cloud-cover");
     if (text_cloud_cover)

@@ -1,9 +1,9 @@
-import { PRODUCTS_CACHE, requestPlantsLocalAPI } from "./api.js";
+import { requestPlantsLocalAPI } from "./api.js";
 import { renderProducts } from "./ui.js";
 
 async function filterProducts(search, category, sort) {
 
-    const result = PRODUCTS_CACHE.length > 0 ? PRODUCTS_CACHE : await requestPlantsLocalAPI();
+    const result = await requestPlantsLocalAPI();
 
     const result_starter = result.filter(value => {
         return value.name.trim().toLowerCase().includes(search.trim().toLowerCase()) || value.scientificName.trim().toLowerCase().includes(search.trim().toLowerCase());
