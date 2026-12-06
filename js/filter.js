@@ -40,12 +40,14 @@ export function loadFilterEvents() {
 
     if (localCategorySelected) {
         selected_category.value = localCategorySelected;
-        filterProducts(input_search.value, localCategorySelected, localSortedSelected)
     }
 
     if (localSortedSelected) {
         selected_sort.value = localSortedSelected;
-        filterProducts(input_search.value, localCategorySelected, localSortedSelected)
+    }
+
+    if (localCategorySelected || localSortedSelected) {
+        filterProducts(input_search.value, selected_category.value, selected_sort.value);
     }
 
     if (input_search && selected_category && selected_sort) {
