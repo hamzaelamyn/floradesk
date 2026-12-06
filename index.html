@@ -21,6 +21,11 @@
 
     <main class="w-full min-w-0">
 
+        <div id="container-loading" class="fixed flex flex-col gap-4 items-center justify-center inset-0 bg-black/70">
+            <div class="h-12 w-12 animate-spin rounded-full border-4 border-gray-200 border-t-green-700"></div>
+            <p id="text-loading-info" class="text-white font-semibold">Chargement des plantes en cours...</p>
+        </div>
+
         <section id="container-mng-menu" class="hidden fixed inset-0 z-50 flex flex-col gap-2 items-center justify-center h-dvh bg-black/50 p-4">
 
             <div class="bg-white rounded-xl w-full max-w-160 max-h-[90vh] overflow-y-auto">

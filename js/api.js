@@ -1,23 +1,55 @@
 export async function requestPlantsLocalAPI() {
 
+    const loading_element = document.getElementById("container-loading");    
+    const text_loading_info = document.getElementById("text-loading-info");
+
     const STORAGE_PRODUCTS = JSON.parse(localStorage.getItem("plants"));
-    if (STORAGE_PRODUCTS && STORAGE_PRODUCTS.length > 0)
+    if (STORAGE_PRODUCTS && STORAGE_PRODUCTS.length > 0) {
+
+        if (loading_element && text_loading_info) {
+            loading_element.classList.add("hidden");
+            text_loading_info.textContent = "Please wait request products plants ...";
+        }
+
         return STORAGE_PRODUCTS;
+
+    }
 
     try {
 
-        const response = await fetch("./data/data.json");
-        if (!response.ok)
-            throw new Error(`HTTP error! Status: ${response.status}`);
+        const response = await fetch("./data/data.jsons");
+        if (!response.ok) {
+
+            let message = `(Status: ${response.status}): Failed to fetch category country !`;
+
+            if (response.status === 404) {
+                message = `(Status: ${response.status}): The requested products plants could not be found !`;
+            } else if (response.status === 500) {
+                message = `(Status: ${response.status}): The API server encountered an internal error. Please try again later !`;
+            }
+
+            throw new Error(message);
+
+        }
 
         const data = await response.json();
 
         localStorage.setItem("plants", JSON.stringify(data.plants));
 
+        if (loading_element && text_loading_info) {
+            loading_element.classList.add("hidden");
+            text_loading_info.textContent = "Please wait request products plants ...";
+        }
+
         return data.plants;
 
     } catch(error) {
-        console.log(error);
+
+        if (loading_element && text_loading_info) {
+            loading_element.classList.remove("hidden");
+            text_loading_info.textContent = error;
+        }
+
     }
 
 }
