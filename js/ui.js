@@ -12,8 +12,8 @@ export function requestRenderHTMLProducts(product) {
 
             <div class="flex flex-col xl:flex-row gap-2">
 
-                <span class="bg-[#E6F0EB] text-[#0F2A24] px-4 py-1.5 rounded-full">Aromatique</span>
-                <span class="${product.quantity <= 5 ? "" : "hidden"} bg-[#B42318] text-white px-4 py-1.5 rounded-full">Stock critique</span>
+                <p class="bg-[#E6F0EB] text-[#0F2A24] text-xs px-4 py-1.5 rounded-full">${product.category}</p>
+                <p class="${product.quantity <= 5 ? "" : "hidden"} bg-[#B42318] text-xs text-white px-4 py-1.5 rounded-full">Stock critique</p>
 
             </div>
 
