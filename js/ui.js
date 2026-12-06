@@ -46,6 +46,15 @@ export function renderProducts(products) {
 
     container_products.innerHTML = "";
 
+    if (!products || products.length === 0) {
+        container_products.innerHTML = `
+            <div class="col-span-full bg-white border border-gray-300 rounded-lg p-6 text-center">
+                <p class="font-semibold">Aucune plante trouvée.</p>
+            </div>
+        `;
+        return false;
+    }
+
     products.forEach(value => {
         container_products.innerHTML += requestRenderHTMLProducts(value);
     });
@@ -61,7 +70,7 @@ export async function loadDashboardUI() {
     if (text_ref_total) {
         text_ref_total.textContent = refTotal.length;
     }
- 
+
     const text_count_total = document.getElementById("text-count-total");
     if (text_count_total) {
         const countTotal = refTotal.reduce((total, product) => total + Number(product.quantity), 0);

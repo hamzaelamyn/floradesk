@@ -43,8 +43,29 @@ function loadWeatherStatus(weather) {
 
 export async function loadWeather(city) {
 
-    const weatherData = await requestCityWeather(city);
-    if (!weatherData) return false;
+    const text_weather_error = document.getElementById("text-weather-error");
+
+    if (!city || !city.trim()) {
+        if (text_weather_error) {
+            text_weather_error.textContent = "Veuillez saisir un nom de ville.";
+            text_weather_error.classList.remove("hidden");
+        }
+        return false;
+    }
+
+    const weatherData = await requestCityWeather(city.trim());
+    if (!weatherData) {
+        if (text_weather_error) {
+            text_weather_error.textContent = `Ville "${city.trim()}" introuvable.`;
+            text_weather_error.classList.remove("hidden");
+        }
+        return false;
+    }
+
+    if (text_weather_error) {
+        text_weather_error.textContent = "";
+        text_weather_error.classList.add("hidden");
+    }
 
     const text_weather_status = document.getElementById("text-weather-status");
     if (text_weather_status) {
