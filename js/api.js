@@ -17,7 +17,7 @@ export async function requestPlantsLocalAPI() {
 
     try {
 
-        const response = await fetch("./data/data.jsons");
+        const response = await fetch("./data/data.json");
         if (!response.ok) {
 
             let message = `(Status: ${response.status}): Failed to fetch category country !`;
