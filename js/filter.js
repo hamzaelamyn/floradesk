@@ -35,6 +35,15 @@ export function loadFilterEvents() {
     const selected_category = document.getElementById("select-products-category");
     const selected_sort = document.getElementById("select-products-sort");
 
+    const localCategorySelected = localStorage.getItem("category");
+    const localSortedSelected = localStorage.getItem("sort");
+
+    if (localCategorySelected)
+        selected_category.value = localCategorySelected;
+
+    if (localSortedSelected)
+        selected_sort.value = localSortedSelected;
+
     if (input_search && selected_category && selected_sort) {
 
         input_search.addEventListener("input", () => {
@@ -42,10 +51,12 @@ export function loadFilterEvents() {
         })
 
         selected_category.addEventListener("change", () => {
+            localStorage.setItem("category", selected_category.value)
             filterProducts(input_search.value, selected_category.value, selected_sort.value)
         })
 
         selected_sort.addEventListener("change", () => {
+            localStorage.setItem("sort", selected_sort.value)
             filterProducts(input_search.value, selected_category.value, selected_sort.value)
         })
 
